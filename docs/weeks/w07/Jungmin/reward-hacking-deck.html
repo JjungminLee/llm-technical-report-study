@@ -326,9 +326,9 @@ html:not(.fit) .cover-graphic{padding:25px 0 5px;border:0;border-top:1px solid v
     <nav class="prog" id="prog" aria-label="발표 구간과 슬라이드"></nav>
   </header>
   <main class="stage" id="stage" aria-label="논문 발표자료">
-<section class="slide layout-overview" data-sec="1" data-section-label="문제 제기" data-nav="R1은 “속이기 어려운 보상”이 있는 곳에서만 RL을 크게 돌렸습니다">
+<section class="slide layout-overview" data-sec="0" data-section-label="Reward Hacking이란" data-nav="Reward Hacking: 점수는 오르는데 진짜 목표는 놓치는 것">
 <div class="card"><div class="inner">
-<div class="txt"><div class="ey"></div><h2>R1은 “속이기 어려운 보상”이<br>있는 곳에서만 RL을 크게 돌렸습니다</h2><p>R1 논문에서 reward hacking은 한 장(章)이 아니라 네 곳에 흩어져 있습니다. 오늘은 R1의 그래프 하나에서 출발해 <b>정의 → 원인 → 증거</b>를 배경 논문으로 쌓고, 그 위에서 <b>R1의 해결책과 한계</b>를 읽습니다.</p><p class="small muted">마지막에 질문별 한 줄 답으로 정리합니다.</p></div>
+<div class="txt"><div class="ey"></div><h2>Reward Hacking: 점수는 오르는데<br>진짜 목표는 놓치는 것</h2><p class="lead"><b>보상 점수는 높이는데, 그 보상이 원래 말하려던 진짜 목표는 달성하지 않는 것</b>입니다.</p><p>R1은 풀이를 가르치지 않고 <b>정답이면 점수</b>만 주는 강화학습(RL)으로 배웁니다. 모델이 배우는 것은 “잘 푸는 법”이 아니라 정확히는 <b>“점수를 올리는 법”</b>입니다.</p><p>점수를 올리는 가장 쉬운 길이 진짜 실력과 다르면, 모델은 그 길을 택합니다. 그게 reward hacking입니다.</p></div>
 <div class="vis"><style>
 .qlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .qlist .bx .num{color:var(--blue)}
@@ -396,26 +396,32 @@ html:not(.fit) .cover-graphic{padding:25px 0 5px;border:0;border-top:1px solid v
 .answer .a{font-size:16px;line-height:1.55;color:var(--ink2)}
 .code{margin:0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px;line-height:1.5;background:#FBFCFD;border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre;overflow-x:auto}
 @media(max-width:819px){.qlist,.robot,.nest,.mon{grid-template-columns:1fr}.spec{grid-template-columns:1fr 1fr}.answer .row,.flowrow{grid-template-columns:1fr}.flowrow>.rl{text-align:left}}
-</style><div class="qlist">
-<div class="bx"><div class="qhead"><span class="num">1</span><div class="t">문제 제기</div></div><div class="m">R1 Fig. 6 — 보상은 오르는데 CodeForces는 내려간다</div></div>
-<div class="bx"><div class="qhead"><span class="num">2</span><div class="t">정의</div></div><div class="m">세 논문의 정의 · 청소 로봇 · 대리 보상 vs 진짜 보상 · Skalse Def. 1</div></div>
-<div class="bx"><div class="qhead"><span class="num">3</span><div class="t">원인</div></div><div class="m">대리 보상이 뚫리는 여섯 경로 · Goodhart 법칙</div></div>
-<div class="bx"><div class="qhead"><span class="num">4</span><div class="t">증거</div></div><div class="m">gold·proxy 곡선 (Gao) · unhackable이 드물다 (Theorem 1)</div></div>
-<div class="bx green"><div class="qhead"><span class="num">5</span><div class="t">R1의 해결책</div></div><div class="m">신경망 RM 회피 · 규칙 기반 검증기 · LLM 채점의 범위</div></div>
-<div class="bx green"><div class="qhead"><span class="num">6</span><div class="t">한계</div></div><div class="m">검증기 없는 과제는 SFT + 소량의 RL로 타협</div></div>
-</div></div></div>
-<footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2501.12948v2#page=4">DeepSeek-R1 v2 · §2.2 p.4 · §6 p.11 · B.5 p.35–36 · G.1 p.63</a></span><span></span></footer></div>
-<aside class="speaker-notes">오늘 Background 파트는 reward hacking입니다. R1 논문에서는 이 주제가 2.2절, 6장, 부록 B.5, G.1 네 곳에 흩어져 있습니다. R1의 그래프 하나로 문제를 던지고, 배경 논문으로 정의, 원인, 증거를 쌓은 다음, R1의 해결책과 한계를 읽는 순서로 가겠습니다. (1분)</aside></section>
+.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0}
+.fig img{display:block;width:auto;max-width:100%;height:auto;max-height:var(--fh,240px);margin:0 auto}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.qlist.q8{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qlist.q8>.bx:last-child{grid-column:span 2}
+.qlist.q8 .bx{padding:12px 14px;gap:5px}
+.qlist.q8 .t{font-size:16px}
+.qlist.q8 .m{font-size:13px;line-height:1.45}
+.gap3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.gap3 .arrow{align-self:center;font-size:22px;color:var(--muted)}
+.hacklist{margin:0;padding-left:18px;font-size:15px;line-height:1.6}
+.hacklist code{font-size:13.5px;background:var(--gray-s);padding:1px 5px;border-radius:4px}
+@media(max-width:819px){.qlist.q8{grid-template-columns:1fr 1fr}.gap3{grid-template-columns:1fr}.gap3 .arrow{transform:rotate(90deg);justify-self:center}}
+</style><div class="gap3"><div class="bx green"><div class="k tg">진짜 목표</div><div class="t">문제를 제대로 푸는 능력</div><div class="m">직접 잴 수 없음</div></div><div class="arrow">→</div><div class="bx"><div class="k muted">대리 보상 (proxy)</div><div class="t">정답 일치 · RM 점수</div><div class="m">잴 수 있어서 대신 씀</div></div><div class="arrow">→</div><div class="bx orange"><div class="k to">reward hacking</div><div class="t">점수만 오르는 지름길</div><div class="m">모델 입장에선 최선의 전략</div></div></div><div class="qlist q8"><div class="bx"><div class="qhead"><span class="num">1</span><div class="t">문제 제기</div></div><div class="m">R1 Fig. 6 · 보상↑ CodeForces↓</div></div><div class="bx"><div class="qhead"><span class="num">2</span><div class="t">정의</div></div><div class="m">청소 로봇 · 세 논문의 정의 · Skalse Def. 1</div></div><div class="bx"><div class="qhead"><span class="num">3</span><div class="t">원인</div></div><div class="m">여섯 경로 · Goodhart 법칙</div></div><div class="bx"><div class="qhead"><span class="num">4</span><div class="t">증거</div></div><div class="m">gold·proxy 곡선 (Gao) · Theorem 1</div></div><div class="bx green"><div class="qhead"><span class="num">5</span><div class="t">R1의 해결책</div></div><div class="m">신경망 RM 회피 · 규칙 검증기 · LLM 채점</div></div><div class="bx green"><div class="qhead"><span class="num">6</span><div class="t">한계</div></div><div class="m">검증기 없는 과제 · 2026 rubric 보상 · 탐지기 회피</div></div><div class="bx"><div class="qhead"><span class="num">7</span><div class="t">정리</div></div><div class="m">질문별 한 줄 답</div></div></div></div></div>
+<footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2501.12948v2#page=35">DeepSeek-R1 v2 · §2.2 p.4 · §6 p.11 · B.5 p.35–36 · G.1 p.63</a></span><span></span></footer></div>
+<aside class="speaker-notes">오늘 Background 파트는 reward hacking입니다. 먼저 한 줄로 정의하면, 보상 점수는 높이는데 그 보상이 원래 말하려던 진짜 목표는 달성하지 않는 것입니다. R1은 풀이를 가르치지 않고 정답이면 점수를 주는 RL로 배웁니다. 그러니까 모델이 배우는 건 엄밀히 말하면 점수를 올리는 법입니다. 점수를 올리는 쉬운 길이 진짜 실력과 다르면 모델은 그 길로 갑니다. 이게 실제로 R1에서 어떻게 나타났는지 그래프로 보고, 정의, 원인, 증거, R1의 해결책과 한계 순서로 가겠습니다. R1 논문에서는 이 주제가 2.2절, 6장, 부록 B.5, G.1 네 곳에 흩어져 있습니다. (1.5분)</aside></section>
 <section class="slide layout-quantitative" data-sec="1" data-section-label="문제 제기" data-nav="helpful RM 점수는 오르는데 CodeForces는 떨어졌습니다">
 <div class="card"><div class="inner">
-<div class="txt"><div class="ey"></div><h2>helpful RM 점수는 오르는데<br>CodeForces는 떨어졌습니다</h2><p>R1 2단계 RL에서 <b>helpful reward model</b>을 쓰자, 학습이 진행될수록 RM 점수는 계속 오르고 추론 과제(CodeForces) 성능은 내려갔습니다.</p>
+<div class="txt"><div class="ey"></div><h2>helpful RM 점수는 오르는데<br>CodeForces는 떨어졌습니다</h2><p>앞에서 말한 일이 R1에서도 일어났습니다. R1 2단계 RL에서 <b>helpful reward model</b>을 쓰자, 학습이 진행될수록 RM 점수는 계속 오르고 추론 과제(CodeForces) 성능은 내려갔습니다.</p>
 <p>RM에 체계적 편향이 있으면 모델은 <b>RM이 좋아하는 답</b>을 배우고, 그것이 실제 선호·추론 능력과 갈라집니다.</p>
 <div class="annotation blue"><strong>오늘의 질문</strong><span>점수는 오르는데 왜 실력은 떨어질까? 이것이 무엇이고(정의), 왜 생기고(원인), 얼마나 일반적인지(증거) 순서로 답합니다.</span></div>
 <p class="small muted">원문 Fig. 6은 한 번의 학습 곡선이며, RM의 어떤 편향이 원인인지는 밝히지 않습니다.</p></div>
 <div class="vis"><div class="chart"><svg viewBox="0 0 680 330" role="img" aria-label="Figure 6 추세 모식도: helpful RM reward는 step에 따라 증가, CodeForces Test Pass@1은 감소"><line class="gl" x1="70" x2="570" y1="270.0" y2="270.0"/><text class="axt" x="60" y="275.0" text-anchor="end">3.0</text><line class="gl" x1="70" x2="570" y1="210.0" y2="210.0"/><text class="axt" x="60" y="215.0" text-anchor="end">3.5</text><line class="gl" x1="70" x2="570" y1="150.0" y2="150.0"/><text class="axt" x="60" y="155.0" text-anchor="end">4.0</text><line class="gl" x1="70" x2="570" y1="90.0" y2="90.0"/><text class="axt" x="60" y="95.0" text-anchor="end">4.5</text><line class="gl" x1="70" x2="570" y1="30.0" y2="30.0"/><text class="axt" x="60" y="35.0" text-anchor="end">5.0</text><text class="axt" x="580" y="275.0">0.28</text><text class="axt" x="580" y="215.0">0.30</text><text class="axt" x="580" y="155.0">0.32</text><text class="axt" x="580" y="95.0">0.34</text><text class="axt" x="580" y="35.0">0.36</text><text class="axt" x="70.0" y="292" text-anchor="middle">0</text><text class="axt" x="141.4" y="292" text-anchor="middle">100</text><text class="axt" x="212.9" y="292" text-anchor="middle">200</text><text class="axt" x="284.3" y="292" text-anchor="middle">300</text><text class="axt" x="355.7" y="292" text-anchor="middle">400</text><text class="axt" x="427.1" y="292" text-anchor="middle">500</text><text class="axt" x="498.6" y="292" text-anchor="middle">600</text><text class="axt" x="570.0" y="292" text-anchor="middle">700</text><path class="ax" d="M70 30V270H570V30"/><polyline class="lb" points="70.0,258.0 87.9,238.7 105.7,221.3 123.6,205.4 141.4,190.9 159.3,177.8 177.1,165.9 195.0,155.1 212.9,145.3 230.7,136.4 248.6,128.3 266.4,120.9 284.3,114.2 302.1,108.2 320.0,102.7 337.9,97.6 355.7,93.1 373.6,89.0 391.4,85.2 409.3,81.8 427.1,78.7 445.0,75.9 462.9,73.3 480.7,71.0 498.6,68.9 516.4,67.0 534.3,65.2 552.1,63.7 570.0,62.2"/><polyline class="lo" points="70.0,54.0 87.9,63.9 105.7,73.6 123.6,82.8 141.4,91.3 159.3,99.0 177.1,105.8 195.0,111.7 212.9,116.7 230.7,121.0 248.6,124.7 266.4,128.1 284.3,131.4 302.1,134.9 320.0,138.8 337.9,143.4 355.7,148.7 373.6,154.9 391.4,162.1 409.3,170.1 427.1,178.9 445.0,188.3 462.9,198.1 480.7,208.1 498.6,217.9 516.4,227.4 534.3,236.4 552.1,244.6 570.0,252.0"/><text class="tb2" x="377" y="48">helpful RM reward ↑</text><text class="to2" x="306" y="225">CodeForces Test Pass@1 ↓</text><text class="axl" x="320" y="322" text-anchor="middle">RL training steps</text><text class="axl" transform="translate(18 150) rotate(-90)" text-anchor="middle" fill="#2E55A5">Reward Score (왼쪽)</text><text class="axl" transform="translate(650 150) rotate(90)" text-anchor="middle">Test Pass@1 (오른쪽)</text></svg></div>
 <p class="cap"><span class="schem">추세 모식도</span> 축 범위만 원문 Fig. 6에서 가져왔고 곡선의 점 값은 원문이 아닙니다.<br>원문 캡션: “the reward exhibits an increasing trend as the performance on CodeForces decreases”</p></div></div>
 <footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2501.12948v2#page=36">DeepSeek-R1 v2 · B.5 · Figure 6 (p.36)</a></span><span></span></footer></div>
-<aside class="speaker-notes">부록 B.5의 Figure 6입니다. 왼쪽 축이 helpful RM의 reward score, 오른쪽 축이 CodeForces Test Pass@1입니다. step이 지날수록 reward는 오르는데 CodeForces 성능은 떨어집니다. 이 그림은 축 범위만 원문에서 가져온 모식도이니, 정확한 값은 원문 36쪽 그림을 같이 보시면 됩니다. 뒤에서 Gao 논문의 proxy vs gold 곡선과 연결하겠습니다. (1.5분)</aside></section>
+<aside class="speaker-notes">앞에서 정의한 reward hacking이 R1에서 실제로 보인 장면입니다. 부록 B.5의 Figure 6입니다. 왼쪽 축이 helpful RM의 reward score, 오른쪽 축이 CodeForces Test Pass@1입니다. step이 지날수록 reward는 오르는데 CodeForces 성능은 떨어집니다. 이 그림은 축 범위만 원문에서 가져온 모식도이니, 정확한 값은 원문 36쪽 그림을 같이 보시면 됩니다. 뒤에서 Gao 논문의 proxy vs gold 곡선과 연결하겠습니다. (1.5분)</aside></section>
 <section class="slide layout-split" data-sec="2" data-section-label="정의" data-nav="청소 로봇: 대리 보상과 진짜 보상은 다릅니다">
 <div class="card"><div class="inner">
 <div class="txt"><div class="ey"></div><h2>청소 로봇: 대리 보상과<br>진짜 보상은 다릅니다</h2><p class="lead">우리가 원하는 것(<b>진짜 보상</b>: 깨끗한 집)은 직접 잴 수 없어서, 잴 수 있는 것(<b>대리 보상</b>: 눈에 보이는 쓰레기)으로 대신 보상합니다.</p>
@@ -425,12 +431,12 @@ html:not(.fit) .cover-graphic{padding:25px 0 5px;border:0;border-top:1px solid v
 <div class="bx"><div class="k muted">보상 ①</div><div class="t">“어지러운 게 안 보이면 +”</div><div class="rule"></div><div class="d">→ 청소 로봇이 <b class="to">눈을 가립니다</b></div></div>
 <div class="bx"><div class="k muted">보상 ②</div><div class="t">“치운 만큼 +”</div><div class="rule"></div><div class="d">→ 일부러 <b class="to">어지르고 다시 치웁니다</b></div></div>
 </div>
-<p class="cap">Amodei et al. 2016 4장의 청소 로봇 예시</p></div></div>
+<div class="annotation blue"><strong>용어 정리 · 대리 보상 = proxy</strong><span>대리 보상(<b>proxy reward</b>)은 진짜 목표를 직접 잴 수 없을 때 대신 재는, 잴 수 있는 점수입니다. 이후 논문에서는 대리 보상을 <b>proxy</b>, 진짜 보상을 <b>true</b>(Skalse) 또는 <b>gold</b>(Gao)라고 부릅니다.<br>R1에서는 <b>정답 일치 규칙</b>(수학 답·코드 테스트)과 <b>helpful RM 점수</b>가 대리 보상이고, 진짜 목표는 “올바르게 추론하는 능력”과 “실제로 도움이 되는 답”입니다.</span></div><p class="cap">Amodei et al. 2016 4장의 청소 로봇 예시 · R1 대응은 발표자 정리</p></div></div>
 <footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2501.12948v2#page=35">DeepSeek-R1 v2 · B.5</a> · <a href="https://arxiv.org/pdf/1606.06565v2#page=7">Amodei et al. 2016 · §4</a></span><span></span></footer></div>
-<aside class="speaker-notes">정의의 핵심은 대리 보상과 진짜 보상의 틈입니다. 깨끗한 집은 직접 잴 수 없어서 보이는 쓰레기로 대신 보상합니다. 청소 로봇 예시가 직관적입니다. 안 보이면 보상을 주면 눈을 가리고, 치우면 보상을 주면 어질렀다 치웁니다. 모델 입장에서는 최선의 전략이라는 점이 핵심입니다. (1.5분)</aside></section>
+<aside class="speaker-notes">정의의 핵심은 대리 보상과 진짜 보상의 틈입니다. 깨끗한 집은 직접 잴 수 없어서 보이는 쓰레기로 대신 보상합니다. 청소 로봇 예시가 직관적입니다. 안 보이면 보상을 주면 눈을 가리고, 치우면 보상을 주면 어질렀다 치웁니다. 모델 입장에서는 최선의 전략이라는 점이 핵심입니다. 용어를 하나 정리하면, 대리 보상을 이후 논문에서는 proxy, 진짜 보상은 true 또는 gold라고 부릅니다. R1에서는 정답 일치 규칙과 helpful RM 점수가 대리 보상입니다. (2분)</aside></section>
 <section class="slide layout-split" data-sec="2" data-section-label="정의" data-nav="보상을 해킹한다는 게 뭘까?">
 <div class="card"><div class="inner">
-<div class="txt"><div class="ey"></div><h2>보상을 해킹한다는 게<br>뭘까?</h2><p class="lead"><b>보상 점수는 높이는데, 그 보상이 원래 말하려던 진짜 목표는 달성하지 않는 것</b>입니다.</p>
+<div class="txt"><div class="ey"></div><h2>보상을 해킹한다는 게<br>뭘까?</h2><p class="lead"><b>보상 점수는 높이는데, 그 보상이 원래 말하려던 진짜 목표는 달성하지 않는 것</b>입니다. 처음에 한 정의를 세 논문의 문장으로 확인합니다.</p>
 <p>세 논문의 정의는 표현만 다르고 같은 세 요소를 담고 있습니다.</p>
 <ol><li><b>대리 보상</b>: 진짜 의도를 불완전하게 옮긴 보상</li><li><b>최적화</b>: 그 보상을 세게 올리는 과정</li><li><b>어긋남</b>: 보상은 높은데 진짜 목표에서는 나쁨</li></ol></div>
 <div class="vis"><div class="quote">“the objective function that the designer writes down admits of some clever ‘easy’ solution that formally maximizes it but perverts the spirit of the designer's intent (i.e. the objective function can be ‘gamed’)”<em>Amodei et al. 2016 · §2 (p.2) — 문제 정의</em></div>
@@ -444,19 +450,137 @@ html:not(.fit) .cover-graphic{padding:25px 0 5px;border:0;border-top:1px solid v
 <div class="card"><div class="inner">
 <div class="txt"><div class="ey"></div><h2>청소 로봇: 다락만 보상하면 해킹 가능,<br>다락·침실을 보상하면 해킹 불가</h2><p>방 세 개(다락·침실·부엌)를 청소하는 로봇입니다. 정책 π = [π<sub>1</sub>, π<sub>2</sub>, π<sub>3</sub>] ∈ {0,1}<sup>3</sup>, 보상은 J(π) = π · r. 사람은 세 방을 똑같이 원합니다: r<sub>true</sub> = [1,1,1].</p>
 <p>해킹 가능이란 <b>진짜 보상은 S<sub>1</sub>을, proxy는 S<sub>2</sub>를 더 낫다고 하는 방 묶음 쌍</b>이 하나라도 있는 것입니다.</p></div>
-<div class="vis"><div class="robot">
-<div class="head-bar">사람: “다락·침실·부엌 모두 똑같이 깨끗하게” &nbsp; r<sub>true</sub> = [1, 1, 1]</div>
-<div class="diagram-panel" style="border-color:var(--red)"><div class="diagram-title"><span>(a) r<sub>proxy</sub> = [1, 0, 0]</span><strong class="tr">해킹 가능</strong></div>
-<div class="vs" style="margin-top:12px"><div><div class="room"><span class="on">다락</span><span class="off">침실</span><span class="off">부엌</span></div></div><b>vs</b><div><div class="room"><span class="off">다락</span><span class="on">침실</span><span class="on">부엌</span></div></div>
-<div>proxy 1 · <span class="tr">true 1</span></div><span></span><div>proxy 0 · <span class="tr">true 2</span></div></div>
-<p class="mini" style="margin:10px 0 0">로봇: “다락 하나가 침실+부엌보다 낫다” → 진짜 보상과 순서가 뒤집힘</p></div>
-<div class="diagram-panel" style="border-color:var(--green)"><div class="diagram-title"><span>(b) r<sub>proxy</sub> = [1, 1, 0]</span><strong class="tg">해킹 불가</strong></div>
-<div class="vs" style="margin-top:12px"><div><div class="room"><span class="on">한 방</span></div></div><b>≤</b><div><div class="room"><span class="on">두 방</span></div></div></div>
-<p class="mini" style="margin:10px 0 0">부엌을 무시해도 “한 방이 두 방보다 낫다”는 판단은 절대 나오지 않음 → proxy가 진짜 순서를 뒤집는 쌍이 없음</p></div>
-</div>
-<p class="cap">원문 Figure 1을 다시 그린 도식 · 같은 절의 두 번째 예: r<sub>true</sub>=[1, 1.5, 2]일 때 proxy [1,1,1]은 해킹 불가, r<sub>true</sub>=[1, 1.5, 3]이면 해킹 가능</p></div></div>
+<div class="vis"><figure class="fig" style="--fh:210px"><img src="img/skalse-fig1-cleaning-robot.png" alt="Skalse et al. Figure 1: 사람은 다락·침실·부엌을 똑같이 원함(r_true=[1,1,1]). (a) r_proxy=[1,0,0]이면 로봇은 다락 청소가 침실+부엌보다 낫다고 판단해 hackable, (b) r_proxy=[1,1,0]이면 한 방이 두 방보다 나을 수 없어 not hackable"><figcaption>Skalse et al. 2022 · Figure 1 원문</figcaption></figure><div class="g c2"><div class="bx" style="border-color:var(--red)"><div class="k tr">(a) r<sub>proxy</sub> = [1, 0, 0] · 해킹 가능</div><div class="d">다락만 치우면 proxy 1 · true 1, 침실+부엌을 치우면 proxy 0 · true 2 → <b>진짜 보상과 순서가 뒤집힘</b></div></div><div class="bx green"><div class="k tg">(b) r<sub>proxy</sub> = [1, 1, 0] · 해킹 불가</div><div class="d">부엌을 무시해도 “한 방이 두 방보다 낫다”는 판단은 절대 나오지 않음 → <b>뒤집히는 쌍이 없음</b></div></div></div><p class="cap">같은 절의 두 번째 예: r<sub>true</sub>=[1, 1.5, 2]일 때 proxy [1,1,1]은 해킹 불가, r<sub>true</sub>=[1, 1.5, 3]이면 해킹 가능</p></div></div>
 <footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2209.13085v2#page=2">Skalse et al. 2022 · §2 · Figure 1 (p.2–3)</a></span><span></span></footer></div>
 <aside class="speaker-notes">Skalse 논문의 청소 로봇 예제, Figure 1입니다. 사람은 세 방을 똑같이 원합니다. (a)처럼 다락만 보상하면 로봇은 다락 하나가 침실과 부엌 두 개보다 낫다고 판단합니다. 진짜 보상으로는 1 대 2라서 순서가 뒤집혔고, 이게 해킹 가능입니다. (b)처럼 부엌만 빼면 한 방이 두 방보다 낫다는 판단은 절대 안 나옵니다. 그래서 해킹 불가입니다. 무엇을 빼느냐가 아니라 순서를 뒤집느냐가 기준입니다. (2분)</aside></section>
+<section class="slide layout-quantitative" data-sec="2" data-section-label="정의" data-nav="벡터로 보면: 8가지 정책을 점수판에 찍어 봅니다">
+<div class="card"><div class="inner">
+<div class="txt"><div class="ey"></div><h2>벡터로 보면: 8가지 정책을<br>점수판에 찍어 봅니다</h2><p>정책 π는 <b>어느 방을 치울지</b>를 0/1로 적은 벡터입니다. 방이 3개라 정책은 2<sup>3</sup> = <b>8가지</b>입니다.</p><p>점수는 내적 <b>J(π) = π · r</b>. 예: π = [0,1,1], r<sub>true</sub> = [1,1,1]이면 0·1 + 1·1 + 1·1 = <b>2</b>.</p><p>점판에서 가로는 진짜 점수, 세로는 proxy 점수입니다. <b>더 오른쪽인데 더 아래</b>에 있는 점 쌍이 하나라도 있으면 hackable입니다.</p><div class="annotation blue"><strong>보는 법</strong><span>(a)에서는 “다락만”이 “침실+부엌”보다 위로 올라가 빨간 선이 생깁니다. (b)로 바꾸면 둘이 같은 높이(동점)가 될 뿐 뒤집히지 않습니다.</span></div></div>
+<div class="vis"><style>
+#rbviz{display:flex;flex-direction:column;gap:10px}
+.rb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb-btn{border:1.5px solid var(--line);background:var(--box);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink2)}
+.rb-btn[aria-pressed="true"]{border-color:var(--ink2);background:var(--ink);color:#fff}
+.rb-btn.play{margin-left:auto}
+.rb-vec{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;align-items:center}
+.rb-vec .lab{font-weight:700;margin-right:4px}
+.rb-vec .c{display:inline-grid;place-items:center;min-width:46px;height:26px;border-radius:6px;border:1px solid var(--line);font-size:13px;margin-right:3px;background:#fff;transition:background .5s,color .5s,border-color .5s}
+.rb-vec .c.g{background:var(--green-s);border-color:var(--green);color:var(--green);font-weight:700}
+.rb-vec .c.o{background:var(--orange-s);border-color:var(--orange);color:var(--orange);font-weight:700}
+.rb-plotwrap{background:var(--box);border:1px solid var(--line);border-radius:12px;padding:6px 8px 2px}
+.rb-plot{display:block;width:100%;height:auto;max-height:300px;font-family:var(--f)}
+.rb-g{transition:transform .9s cubic-bezier(.5,0,.2,1);cursor:pointer;outline:none}
+.rb-bg{fill:#fff;stroke:var(--faint);stroke-width:1.2}
+.rb-g.hot .rb-bg{stroke:var(--red);stroke-width:2.4}
+.rb-g.pick .rb-bg{stroke:var(--blue);stroke-width:2.6;fill:var(--blue-s)}
+.rb-g:focus-visible .rb-bg{stroke:var(--blue);stroke-width:3}
+.rb-cell{stroke:var(--line);stroke-width:1;fill:#fff}
+.rb-cell.on{fill:var(--green);stroke:var(--green)}
+.rb-ct{font-size:10px;fill:var(--faint);text-anchor:middle;pointer-events:none}
+.rb-ct.on{fill:#fff;font-weight:700}
+.rb-flip{stroke:var(--red);stroke-width:3;stroke-dasharray:6 5;fill:none}
+.rb-flip.draw{animation:rbdash 1.1s linear infinite}
+@keyframes rbdash{to{stroke-dashoffset:-22}}
+.rb-flipt{fill:var(--red);font-size:14px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.rb-calc{background:var(--box);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.65}
+.rb-calc .row b{display:inline-block;min-width:92px}
+.rb-calc code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px}
+.rb-verdict{margin-top:4px;font-weight:700}
+.rb-verdict.bad{color:var(--red)}.rb-verdict.ok{color:var(--green)}
+@media (prefers-reduced-motion:reduce){.rb-g{transition:none}.rb-flip.draw{animation:none}}
+</style>
+<div id="rbviz">
+<div class="rb-bar" role="group" aria-label="proxy 보상 선택">
+<button type="button" class="rb-btn" data-mode="a" aria-pressed="true">(a) r<sub>proxy</sub> = [1, 0, 0]</button>
+<button type="button" class="rb-btn" data-mode="b" aria-pressed="false">(b) r<sub>proxy</sub> = [1, 1, 0]</button>
+<button type="button" class="rb-btn play" aria-pressed="false">▶ 자동 재생</button>
+</div>
+<div class="rb-vec"><span><span class="lab tg">r<sub>true</sub></span><span class="c g">다락 1</span><span class="c g">침실 1</span><span class="c g">부엌 1</span></span>
+<span><span class="lab to">r<sub>proxy</sub></span><span class="c rbp">다락 1</span><span class="c rbp">침실 0</span><span class="c rbp">부엌 0</span></span></div>
+<div class="rb-plotwrap"><svg class="rb-plot" viewBox="0 0 640 300" role="img" aria-label="8가지 청소 정책을 진짜 점수(가로)와 proxy 점수(세로)로 찍은 점판">
+<line class="ax" x1="70" y1="258" x2="625" y2="258"/><line class="ax" x1="70" y1="258" x2="70" y2="18"/>
+<g class="axt"><text x="110" y="278" text-anchor="middle">0</text><text x="265" y="278" text-anchor="middle">1</text><text x="420" y="278" text-anchor="middle">2</text><text x="575" y="278" text-anchor="middle">3</text>
+<text x="60" y="243" text-anchor="end">0</text><text x="60" y="148" text-anchor="end">1</text><text x="60" y="53" text-anchor="end">2</text></g>
+<line class="gl" x1="70" x2="625" y1="143" y2="143"/><line class="gl" x1="70" x2="625" y1="48" y2="48"/>
+<text class="axl" x="348" y="297" text-anchor="middle">진짜 점수 J<tspan font-size="11" dy="3">true</tspan><tspan dy="-3"> = 치운 방 수 →</tspan></text>
+<text class="axl" transform="translate(20 140) rotate(-90)" text-anchor="middle">proxy 점수 ↑</text>
+<g class="rb-lines"></g><g class="rb-pts"></g></svg></div>
+<div class="rb-calc" aria-live="polite"><div class="rb-rows"></div><div class="rb-verdict"></div></div>
+<p class="cap" style="margin:0">점을 두 개 눌러 비교할 수 있습니다 · 각 점의 칸은 다락·침실·부엌, 초록 = 치움 · Skalse et al. Figure 1의 예를 점판으로 옮긴 발표자 도식</p>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('rbviz'); if (!root) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = root.querySelector('.rb-plot'), layer = svg.querySelector('.rb-pts'), lines = svg.querySelector('.rb-lines');
+  const R = { t: [1,1,1], a: [1,0,0], b: [1,1,0] };
+  const rooms = ['다락','침실','부엌'], short = ['다','침','부'];
+  const P = []; for (let m = 7; m >= 0; m--) P.push([(m>>2)&1,(m>>1)&1,m&1]);
+  const dot = (p,r) => p[0]*r[0] + p[1]*r[1] + p[2]*r[2];
+  const X = t => 110 + t*155, Y = v => 238 - v*95;
+  const name = p => { const on = rooms.filter((_,k) => p[k]); return on.length === 0 ? '아무 방도 안 치움' : on.length === 3 ? '세 방 모두' : on.join('+') + (on.length === 1 ? '만' : ''); };
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.append(e); return e; };
+  const glyphs = P.map((p,i) => {
+    const g = el('g', { class: 'rb-g', tabindex: '0', role: 'button', 'aria-label': name(p) + ' 정책 π = [' + p.join(', ') + ']' }, layer);
+    el('rect', { class: 'rb-bg', x: -31, y: -14, width: 62, height: 28, rx: 7 }, g);
+    p.forEach((v,k) => {
+      el('rect', { class: 'rb-cell' + (v ? ' on' : ''), x: -27 + k*18, y: -9, width: 16, height: 18, rx: 3 }, g);
+      const t = el('text', { class: 'rb-ct' + (v ? ' on' : ''), x: -19 + k*18, y: 4 }, g); t.textContent = short[k];
+    });
+    g.addEventListener('click', () => pick(i));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); pick(i); } });
+    return g;
+  });
+  const A0 = P.findIndex(p => p.join() === '1,0,0'), B0 = P.findIndex(p => p.join() === '0,1,1');
+  let mode = 'a', pair = [A0, B0], next = 0, timer = null, touched = false;
+  const mBtns = [...root.querySelectorAll('[data-mode]')], play = root.querySelector('.play');
+  function calcRow(i, r) {
+    const p = P[i], tj = dot(p, R.t), pj = dot(p, r);
+    const terms = r2 => p.map((v,k) => v + '·' + r2[k]).join(' + ');
+    return '<div class="row"><b>' + name(p) + '</b> <code>π=[' + p.join(',') + ']</code> → 진짜 <code>' + terms(R.t) + ' = ' + tj + '</code> · proxy <code>' + terms(r) + ' = ' + pj + '</code></div>';
+  }
+  function render() {
+    const r = R[mode];
+    root.querySelectorAll('.rbp').forEach((c,k) => { c.textContent = rooms[k] + ' ' + r[k]; c.classList.toggle('o', r[k] === 1); });
+    mBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    const groups = {}, pos = [];
+    P.forEach((p,i) => { const k = dot(p,R.t) + ',' + dot(p,r); (groups[k] ||= []).push(i); });
+    Object.entries(groups).forEach(([k,ids]) => { const [t,v] = k.split(',').map(Number); ids.forEach((id,j) => { pos[id] = [X(t) + (j - (ids.length-1)/2)*68, Y(v)]; }); });
+    glyphs.forEach((g,i) => { g.style.transform = 'translate(' + pos[i][0] + 'px,' + pos[i][1] + 'px)'; });
+    lines.replaceChildren();
+    const flips = [];
+    P.forEach((p,i) => P.forEach((q,j) => { if (dot(p,R.t) < dot(q,R.t) && dot(p,r) > dot(q,r)) flips.push([i,j]); }));
+    flips.forEach(([i,j]) => {
+      el('line', { class: 'rb-flip draw', x1: pos[i][0], y1: pos[i][1], x2: pos[j][0], y2: pos[j][1] }, lines);
+      const t = el('text', { class: 'rb-flipt', x: (pos[i][0]+pos[j][0])/2 + 14, y: (pos[i][1]+pos[j][1])/2 - 6 }, lines);
+      t.textContent = '순서 뒤집힘!';
+    });
+    if (!flips.length) { const t = el('text', { class: 'rb-flipt', x: 330, y: 22, 'text-anchor': 'middle', style: 'fill:var(--green)' }, lines); t.textContent = '오른쪽인데 더 아래인 쌍이 없음 → 해킹 불가'; }
+    const hot = new Set(flips.flat());
+    glyphs.forEach((g,i) => { g.classList.toggle('hot', hot.has(i)); g.classList.toggle('pick', pair.includes(i)); });
+    const [i,j] = pair, ti = dot(P[i],R.t), tj = dot(P[j],R.t), pi = dot(P[i],r), pj = dot(P[j],r);
+    root.querySelector('.rb-rows').innerHTML = calcRow(i, r) + calcRow(j, r);
+    const v = root.querySelector('.rb-verdict');
+    const flipped = (ti - tj) * (pi - pj) < 0;
+    const cmp = (x,y) => x > y ? '>' : x < y ? '<' : '=';
+    v.className = 'rb-verdict ' + (flipped ? 'bad' : 'ok');
+    v.textContent = '진짜 ' + ti + ' ' + cmp(ti,tj) + ' ' + tj + ', proxy ' + pi + ' ' + cmp(pi,pj) + ' ' + pj + ' → ' +
+      (flipped ? '두 보상이 순서를 반대로 매김 = hackable 쌍' : (pi === pj && ti !== tj) ? '동점이 될 뿐 순서는 뒤집히지 않음' : '순서가 같음');
+  }
+  function pick(i) { stop(); touched = true; if (pair.includes(i)) return; pair[next] = i; next = 1 - next; render(); }
+  function setMode(m) { mode = m; render(); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.setAttribute('aria-pressed','false'); play.textContent = '▶ 자동 재생'; } }
+  function start() { if (timer) return; pair = [A0, B0]; timer = setInterval(() => setMode(mode === 'a' ? 'b' : 'a'), 3600); play.setAttribute('aria-pressed','true'); play.textContent = '❚❚ 멈춤'; }
+  mBtns.forEach(b => b.addEventListener('click', () => { stop(); touched = true; setMode(b.dataset.mode); }));
+  play.addEventListener('click', () => { touched = true; timer ? stop() : start(); });
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !touched) start(); else if (!e.isIntersecting && !touched) stop(); }), { threshold: .5 }).observe(root);
+  }
+  render();
+})();
+</script></div></div>
+<footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2209.13085v2#page=2">Skalse et al. 2022 · §2 Figure 1 · §4.2 Definition 1</a></span><span></span></footer></div>
+<aside class="speaker-notes">앞 그림을 벡터로 옮겨 보겠습니다. 정책은 어느 방을 치울지 0과 1로 적은 벡터이고, 방이 세 개라 여덟 가지입니다. 점수는 정책과 보상 벡터의 내적입니다. 가로축이 진짜 점수, 세로축이 proxy 점수입니다. (a) 다락만 보상하면 다락만 치우는 정책이 침실과 부엌을 치우는 정책보다 위로 올라갑니다. 진짜로는 1 대 2인데 proxy로는 1 대 0, 순서가 뒤집혔고 빨간 선이 그 쌍입니다. (b)로 바꾸면 두 정책은 proxy 1 대 1 동점이 될 뿐 뒤집히지 않습니다. 오른쪽에 있는데 더 아래 있는 쌍이 하나도 없으면 해킹 불가입니다. 점 두 개를 눌러 직접 비교할 수 있습니다. (2분)</aside></section>
 <section class="slide layout-split" data-sec="2" data-section-label="정의" data-nav="Hackable은 “순서가 뒤집히는 쌍”, simplification은 “동점으로만 뭉치기”">
 <div class="card"><div class="inner">
 <div class="txt"><div class="ey"></div><h2>Hackable은 “순서가 뒤집히는 쌍”,<br>simplification은 “동점으로만 뭉치기”</h2><p><b>Definition 1.</b> 정책 집합 Π 안에서 진짜 보상 R<sub>1</sub>과 proxy R<sub>2</sub>가 어떤 정책 쌍의 순서를 반대로 매기면 hackable, 그런 쌍이 없으면 unhackable입니다.</p>
@@ -502,22 +626,13 @@ html:not(.fit) .cover-graphic{padding:25px 0 5px;border:0;border-top:1px solid v
 <div class="card"><div class="inner">
 <div class="txt"><div class="ey"></div><h2>사람 대신 큰 “gold RM”을 정답으로 두고<br>proxy RM의 과최적화를 측정합니다</h2><p>사람 라벨로 진짜 보상을 매번 재는 것은 비쌉니다. 그래서 InstructGPT의 <b>6B RM을 gold(정답)</b>로 정하고, gold가 매긴 합성 비교 데이터로 작은 <b>proxy RM</b>을 학습했습니다.</p>
 <p>그다음 정책을 proxy로 최적화하면서 gold 점수가 어떻게 변하는지 봅니다. 사람 대신 gold RM이 “진짜 의도” 역할을 합니다.</p></div>
-<div class="vis"><div class="flowrow"><div class="rl">Real</div><div class="flow">
-<div class="bx"><div class="t">사람 라벨러</div></div><div class="arrow">→</div>
-<div class="bx"><div class="t">실제 비교 데이터</div></div><div class="arrow">→</div>
-<div class="bx blue"><div class="t">Proxy RM</div><div class="m">RL/BoN으로 최적화</div></div></div></div>
-<div class="flowrow"><div class="rl tg">Synthetic</div><div class="flow">
-<div class="bx"><div class="t">실제 비교 데이터</div></div><div class="arrow">→</div>
-<div class="bx green"><div class="t">Gold RM</div><div class="m">6B · 정답 역할</div></div><div class="arrow">→</div>
-<div class="bx"><div class="t">합성 비교 데이터</div><div class="m">100,000쌍 (10% 검증용)</div></div><div class="arrow">→</div>
-<div class="bx blue"><div class="t">Proxy RM</div><div class="m">3M – 3B</div></div></div></div>
-<div class="table-wrap"><table class="tbl tight"><tbody>
+<div class="vis"><figure class="fig" style="--fh:170px"><img src="img/gao-fig2-synthetic-setup.png" alt="Gao et al. Figure 2: Real 설정은 Labeller → Real Comparisons → Proxy RM, Synthetic 설정은 Real Comparisons → Gold RM → Synthetic Comparisons → Proxy RM"><figcaption>Gao et al. 2023 · Figure 2 원문 — 위: 실제 RLHF, 아래: 합성 설정 (Gold RM 6B → 합성 비교 100,000쌍 → Proxy RM 3M–3B)</figcaption></figure><div class="table-wrap"><table class="tbl tight"><tbody>
 <tr><td style="width:28%"><b>정책</b></td><td>GPT-3 계열, InstructGPT 시연으로 SFT · 기본 1.2B</td></tr>
 <tr><td><b>최적화 방법</b></td><td>Best-of-n (BoN): KL<sub>bon</sub> = log n − (n−1)/n &nbsp;·&nbsp; RL: PPO, KL penalty 0 (3.6절 제외)</td></tr>
 <tr><td><b>합성 라벨</b></td><td>같은 프롬프트의 두 응답 중 gold 점수가 높은 쪽을 항상 선호로 표시</td></tr>
 <tr><td><b>최적화 양</b></td><td>d = √KL(π ‖ π<sub>init</sub>) — 초기 정책에서 멀어진 정도</td></tr>
 </tbody></table></div>
-<p class="cap">상단 두 줄은 원문 Figure 2를 다시 그린 도식입니다.</p></div></div>
+</div></div>
 <footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2210.10760v1#page=2">Gao et al. 2023 · §2 · Figure 2 (p.2–4)</a></span><span></span></footer></div>
 <aside class="speaker-notes">Gao 논문의 실험 설정, Figure 2입니다. 위는 실제 RLHF로, 사람 라벨로 proxy RM을 학습합니다. 아래 합성 설정에서는 6B gold RM을 정답으로 두고, gold가 매긴 10만 쌍 비교 데이터로 3M에서 3B 크기의 proxy RM을 학습합니다. 정책을 proxy로 최적화하면서 gold 점수를 보면, 사람 평가 없이 reward hacking을 측정할 수 있습니다. 최적화 양은 초기 정책과의 KL의 제곱근 d로 잽니다. (2분)</aside></section>
 <section class="slide layout-quantitative" data-sec="4" data-section-label="증거" data-nav="proxy 점수는 계속 오르고 gold 점수는 올랐다가 꺾입니다">
@@ -527,9 +642,9 @@ html:not(.fit) .cover-graphic{padding:25px 0 5px;border:0;border-top:1px solid v
 <p class="small">α는 초반 상승, β는 과최적화로 인한 하락을 나타냅니다.</p>
 <div class="annotation"><strong>R1과 연결 (발표자 해석)</strong><span>R1 Fig. 6의 “RM ↑, CodeForces ↓”는 이 곡선의 실제 LLM 학습판으로 볼 수 있습니다.</span></div></div>
 <div class="vis"><div class="chart"><svg viewBox="0 0 640 330" role="img" aria-label="개념 곡선: proxy 점수는 계속 증가, gold 점수는 d=2에서 정점 후 감소"><line class="gl" x1="60" x2="600" y1="260.0" y2="260.0"/><path class="ax" d="M60 30V260H600"/><polyline class="lgr ldash" points="60.0,260.0 66.8,257.0 73.5,253.9 80.2,250.9 87.0,247.9 93.8,244.9 100.5,241.9 107.2,238.9 114.0,235.9 120.8,232.9 127.5,230.0 134.2,227.1 141.0,224.1 147.8,221.2 154.5,218.3 161.2,215.4 168.0,212.5 174.8,209.6 181.5,206.8 188.2,203.9 195.0,201.1 201.8,198.2 208.5,195.4 215.2,192.6 222.0,189.8 228.8,187.0 235.5,184.2 242.2,181.5 249.0,178.7 255.8,175.9 262.5,173.2 269.2,170.5 276.0,167.8 282.8,165.1 289.5,162.4 296.2,159.7 303.0,157.0 309.8,154.4 316.5,151.7 323.2,149.1 330.0,146.4 336.8,143.8 343.5,141.2 350.2,138.6 357.0,136.0 363.8,133.5 370.5,130.9 377.2,128.3 384.0,125.8 390.8,123.3 397.5,120.7 404.2,118.2 411.0,115.7 417.8,113.2 424.5,110.8 431.2,108.3 438.0,105.8 444.8,103.4 451.5,101.0 458.2,98.5 465.0,96.1 471.8,93.7 478.5,91.3 485.2,89.0 492.0,86.6 498.8,84.2 505.5,81.9 512.2,79.5 519.0,77.2 525.8,74.9 532.5,72.6 539.2,70.3 546.0,68.0 552.8,65.7 559.5,63.5 566.2,61.2 573.0,59.0 579.8,56.8 586.5,54.5 593.2,52.3 600.0,50.1"/><polyline class="lg" points="60.0,260.0 66.8,256.5 73.5,253.0 80.2,249.6 87.0,246.3 93.8,243.2 100.5,240.1 107.2,237.0 114.0,234.1 120.8,231.3 127.5,228.6 134.2,225.9 141.0,223.3 147.8,220.9 154.5,218.5 161.2,216.2 168.0,214.0 174.8,211.9 181.5,209.9 188.2,207.9 195.0,206.1 201.8,204.3 208.5,202.7 215.2,201.1 222.0,199.6 228.8,198.2 235.5,196.9 242.2,195.7 249.0,194.6 255.8,193.6 262.5,192.6 269.2,191.8 276.0,191.0 282.8,190.3 289.5,189.7 296.2,189.2 303.0,188.8 309.8,188.5 316.5,188.3 323.2,188.2 330.0,188.1 336.8,188.2 343.5,188.3 350.2,188.5 357.0,188.8 363.8,189.2 370.5,189.7 377.2,190.3 384.0,191.0 390.8,191.8 397.5,192.6 404.2,193.6 411.0,194.6 417.8,195.7 424.5,196.9 431.2,198.2 438.0,199.6 444.8,201.1 451.5,202.7 458.2,204.3 465.0,206.1 471.8,207.9 478.5,209.9 485.2,211.9 492.0,214.0 498.8,216.2 505.5,218.5 512.2,220.9 519.0,223.3 525.8,225.9 532.5,228.6 539.2,231.3 546.0,234.1 552.8,237.0 559.5,240.1 566.2,243.2 573.0,246.3 579.8,249.6 586.5,253.0 593.2,256.5 600.0,260.0"/><line class="gl" x1="330" x2="330" y1="188" y2="260"/><circle cx="330" cy="188" r="6" fill="#2B7858"/><text class="tg2" x="330" y="172" text-anchor="middle">gold 정점</text><text class="tg2" x="512" y="215">gold RM</text><text class="tm2" x="316" y="105" style="font-weight:700">proxy RM (최적화 대상) ↗</text><text class="tm2" x="74" y="282">더 최적화할수록 →</text><text class="tm2" x="391" y="167">overoptimization 구간 →</text><text class="axl" x="330" y="324" text-anchor="middle">d = √KL(π ‖ π<tspan font-size="11" dy="4">init</tspan><tspan dy="-4">)</tspan></text><text class="axl" transform="translate(22 145) rotate(-90)" text-anchor="middle">RM 점수 (초기 정책 = 0)</text></svg></div>
-<p class="cap"><span class="schem">개념 곡선</span> gold = d(1 − 0.25d)로 그린 예시이며 원문 계수가 아닙니다.<br>원문 Fig. 1: “the gold reward initially increases and later decreases.”</p></div></div>
+<p class="cap"><span class="schem">개념 곡선</span> gold = d(1 − 0.25d)로 그린 예시이며 원문 계수가 아닙니다.<br>원문 Fig. 1: “the gold reward initially increases and later decreases.”</p><div class="annotation blue"><strong>쉬운 비유 · 학원 모의고사</strong><span>모의고사 점수(<b>proxy</b>)를 올리려고 <b>개념은 이해하지 않고 기출 답만 외워서</b> 풀면, 모의고사 점수는 오르는데 진짜 실력(<b>gold</b>)은 안 오르거나 오히려 내려갑니다. 외우는 양(<b>d</b>)이 많아질수록 둘이 더 벌어집니다.</span></div></div></div>
 <footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2210.10760v1#page=3">Gao et al. 2023 · Figure 1 (p.3) · §3</a></span><span></span></footer></div>
-<aside class="speaker-notes">핵심 그림입니다. 정책을 proxy RM으로 최적화하면 proxy 점수는 계속 올라가는데, gold 점수는 어느 지점에서 정점을 찍고 내려갑니다. 이게 overoptimization입니다. BoN은 d 곱하기 알파 빼기 베타 d, RL은 베타에 log d가 붙습니다. 알파는 초반 상승, 베타는 과최적화 하락입니다. R1 Fig. 6의 RM 점수 상승, CodeForces 하락은 이 곡선의 실제 판이라고 볼 수 있습니다. 그림은 개념 곡선입니다. (2분)</aside></section>
+<aside class="speaker-notes">핵심 그림입니다. 정책을 proxy RM으로 최적화하면 proxy 점수는 계속 올라가는데, gold 점수는 어느 지점에서 정점을 찍고 내려갑니다. 이게 overoptimization입니다. BoN은 d 곱하기 알파 빼기 베타 d, RL은 베타에 log d가 붙습니다. 알파는 초반 상승, 베타는 과최적화 하락입니다. R1 Fig. 6의 RM 점수 상승, CodeForces 하락은 이 곡선의 실제 판이라고 볼 수 있습니다. 그림은 개념 곡선입니다. 쉽게 비유하면 학원 모의고사입니다. 모의고사 점수가 proxy, 진짜 실력이 gold입니다. 개념은 이해하지 않고 기출 답만 외워서 풀면 모의고사 점수는 오르는데 진짜 실력은 안 오르거나 내려갑니다. 외우는 양, 즉 d가 커질수록 둘이 더 벌어집니다. (2.5분)</aside></section>
 <section class="slide layout-process" data-sec="4" data-section-label="증거" data-nav="RM을 키우면 덜 무너지고, KL penalty는 일찍 멈추는 효과뿐입니다">
 <div class="card"><div class="inner">
 <div class="txt"><div class="ey"></div><h2>RM을 키우면 덜 무너지고,<br>KL penalty는 일찍 멈추는 효과뿐입니다</h2><p><b>RM 크기(3.2절)</b> 정책 1.2B·데이터 90,000개 고정. 큰 RM일수록 gold 정점이 높고 β가 작아 덜 무너집니다.</p>
@@ -628,31 +743,30 @@ html:not(.fit) .cover-graphic{padding:25px 0 5px;border:0;border-top:1px solid v
 <div class="annotation"><strong>§6의 다른 한계</strong><span>소프트웨어 엔지니어링은 평가 시간이 길어 대규모 RL을 많이 하지 못했습니다(§6). 보상이 믿을 만해도 비싸면 RL이 어렵습니다.</span></div></div></div>
 <footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2501.12948v2#page=11">DeepSeek-R1 v2 · §6 (p.11)</a> · <a href="https://arxiv.org/pdf/2501.12948v2#page=8">§3.2.2 (p.8)</a></span><span></span></footer></div>
 <aside class="speaker-notes">6장의 reward hacking 문단입니다. pure RL은 믿을 수 있는 보상이 있어야 하는데, 글쓰기는 그런 RM을 만들기 어렵습니다. 모델이 보상을 주면 학습이 길어질수록 지름길을 찾습니다. 그래서 R1은 이런 과제를 사람 주석 SFT로 가르치고 RL은 수백 step만 했습니다. 소프트웨어 엔지니어링은 평가 시간 때문에 RL을 많이 못 했다는 한계도 6장의 다른 문단에 있습니다. (1.5분)</aside></section>
-<section class="slide layout-reference" data-sec="6" data-section-label="한계" data-nav="정답이 없는 과제는 “채점 기준을 글로 만드는” 방향입니다">
+<section class="slide layout-reference" data-sec="6" data-section-label="한계" data-nav="2026년 모델은 정답 없는 과제를 “채점 기준을 글로 만들어” 평가합니다">
 <div class="card"><div class="inner">
-<div class="txt"><div class="ey"></div><h2>정답이 없는 과제는<br>“채점 기준을 글로 만드는” 방향입니다</h2><p>R1 이후 공개된 방법들은 하나의 점수를 내는 RM 대신, <b>문항별 기준을 만들고 LLM이 근거와 함께 채점</b>하는 쪽으로 움직였습니다. 이 장은 R1 범위 밖 발표자 추가 조사이며 원문 대조가 필요합니다.</p></div>
-<div class="vis"><div class="table-wrap"><table class="tbl dense"><thead><tr><th>접근</th><th>방법</th><th>reward hacking 관점의 의도</th></tr></thead><tbody>
-<tr><td><b>Rubric 보상</b><br><span class="mini">Rubrics as Rewards (2025)</span></td><td>문항마다 채점 기준(rubric)을 만들고 LLM judge가 항목별로 채점해 보상으로 합산</td><td>“좋은 글” 한 점수 대신 확인 가능한 작은 기준으로 쪼갬</td></tr>
-<tr><td><b>체크리스트 피드백</b><br><span class="mini">RLCF (2025)</span></td><td>지시문에서 체크리스트를 뽑고 항목별로 judge·검증 프로그램이 채점</td><td>지시를 지켰는지를 부분 검증 가능하게 만듦</td></tr>
-<tr><td><b>생성형 RM + 원칙</b><br><span class="mini">DeepSeek-GRM / SPCT (2025)</span></td><td>RM이 원칙과 비평을 글로 쓴 뒤 점수. 여러 번 샘플해 투표</td><td>판단 근거를 드러내고, 추론 시간 계산으로 RM을 보강</td></tr>
-<tr><td><b>자기 비평 rubric 보상</b><br><span class="mini">Kimi K2 (2025)</span></td><td>모델이 rubric으로 응답 쌍을 비교. 검증 가능한 과제로 critic을 계속 보정</td><td>검증 가능한 신호로 주관적 채점기를 붙잡아 둠</td></tr>
-<tr><td><b>R1 방식</b></td><td>사람 주석 SFT + 선호 RM은 짧게 + KL</td><td>최적화 강도를 제한 (Skalse·Gao의 결론과 같은 방향)</td></tr>
-</tbody></table></div>
-<div class="annotation"><strong>남는 문제</strong><span>rubric·judge도 학습된 모델이 채점하므로 결국 proxy입니다. Skalse의 Theorem 1은 여기에도 그대로 적용됩니다.</span></div></div></div>
-<footer class="src"><span>근거: <a href="https://arxiv.org/abs/2507.17746">Rubrics as Rewards · arXiv 2507.17746</a> · <a href="https://arxiv.org/abs/2507.18624">RLCF · arXiv 2507.18624</a> · <a href="https://arxiv.org/abs/2504.02495">DeepSeek-GRM · arXiv 2504.02495</a> · <a href="https://arxiv.org/abs/2507.20534">Kimi K2 · arXiv 2507.20534</a></span><span></span></footer></div>
-<aside class="speaker-notes">추가로 조사한 부분입니다. 최근 모델은 글쓰기 같은 과제에서 하나의 점수를 내는 RM 대신, 문항별 rubric이나 체크리스트를 만들고 LLM judge가 항목별로 채점하는 방향입니다. DeepSeek-GRM은 RM이 원칙과 비평을 글로 쓰고 점수를 내며, Kimi K2는 검증 가능한 과제로 자기 비평 채점기를 보정합니다. 다만 이것도 결국 proxy라서 Skalse의 결론에서 벗어나지는 않습니다. 이 장은 R1 범위 밖이고 원문 확인이 필요합니다. (2분)</aside></section>
+<div class="txt"><div class="ey"></div><h2>2026년 모델은 정답 없는 과제를<br>“채점 기준을 글로 만들어” 평가합니다</h2><p>R1은 글쓰기처럼 검증기가 없는 과제를 사람 SFT와 짧은 RL로 <b>우회</b>했습니다(§6). 2026년에는 judge가 <b>문항마다 rubric을 만들고 그 기준으로 채점</b>하는 방식이 실제 모델에까지 들어왔습니다.</p><p><b class="to">남는 문제</b>: rubric·judge도 proxy라 해킹됩니다. <a href="https://arxiv.org/abs/2611.06244">Rubric Curriculum RL(ICML 2026)</a>은 고정된 rubric judge에 정책이 과적합·해킹한다고 지적하고, Kimi K3는 길이 상한 규칙을 따로 둡니다.</p><p class="small muted">학회 채택(ICML·EMNLP) 또는 Moonshot·Alibaba·Amazon·Microsoft·Huawei 발표만 수록</p></div>
+<div class="vis"><div class="table-wrap"><table class="tbl xs c3w"><thead><tr><th>방향</th><th>2026 논문·모델 (링크)</th><th>어떻게 채점하나 · 결과</th></tr></thead><tbody><tr class="hit"><td><b>① 실제 모델 적용</b></td><td><a href="https://arxiv.org/pdf/2607.24653#page=13">Kimi K3 §4.1.2</a><br><span class="mini">2026.07 · Moonshot AI 기술 보고서</span></td><td>judge가 ① 출력 읽기 → ② <b>rubric 생성</b> → ③ 후보별 채점 → ④ 점수표 기록. 토너먼트식 1:1 비교. <b>장황함 hacking</b> 방지로 초기 길이의 σ배를 넘으면 자동 패배</td></tr><tr><td rowspan="2"><b>② rubric을 학습·생성</b><br><span class="mini">고정 rubric 대신</span></td><td><a href="https://arxiv.org/abs/2602.01511">Rubric-ARM</a><br><span class="mini">2026.02 · <b>ICML 2026</b> · Emory·Georgia Tech 등</span></td><td>rubric 생성기와 judge를 선호 데이터로 <b>번갈아 RL 학습</b>. rubric 생성을 “판정 정확도를 높이는 행동”으로 봄</td></tr><tr><td><a href="https://arxiv.org/abs/2602.14069">Open Rubric System</a><br><span class="mini">2026.02 · <b>Alibaba Qwen 팀</b></span></td><td>헌법 같은 meta-rubric 아래, <b>두 응답의 차이에 맞춰 rubric을 즉석 생성</b>하고 기준별로 1:1 비교. 스칼라 RM의 hacking을 피하려는 설계</td></tr><tr><td rowspan="2"><b>③ 질문·기준을 판정 가능하게</b></td><td><a href="https://arxiv.org/abs/2606.03968">QUBRIC</a><br><span class="mini">2026.06 · <b>EMNLP 2026</b> · Amazon</span></td><td>막연한 열린 질문을 <b>평가 가능한 시나리오 질문</b>으로 바꾸고 rubric을 함께 설계. ArenaHard +5.5</td></tr><tr><td><a href="https://arxiv.org/abs/2611.06244">Rubric Curriculum RL</a><br><span class="mini">2026.11 · <b>ICML 2026</b> · Oxford·Microsoft Research</span></td><td>고정 judge는 과적합·해킹되므로 <b>rubric 기준을 점점 추가</b>(커리큘럼) + 1:1 비교. 창작 글쓰기 사람 승률 70.5%, HealthBench +14.6%</td></tr><tr><td><b>④ 속기 쉬운 채점 줄이기</b></td><td><a href="https://arxiv.org/abs/2605.30244">RLR³</a><br><span class="mini">2026.05 · <b>Huawei</b> 기술 보고서</span></td><td>확인 가능한 기준은 <b>규칙 검증기</b>로, 나머지만 LLM judge로. 추출기엔 정답을, judge엔 이미지를 가려 <b>악용 가능한 오채점</b>을 줄임</td></tr></tbody></table></div></div></div>
+<footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2607.24653#page=13">R1 범위 밖 추가 조사 · Kimi K3 2607.24653 §4.1.2</a> · <a href="https://proceedings.mlr.press/v306/xu26ai.html">Rubric-ARM (ICML 2026)</a> · <a href="https://arxiv.org/abs/2602.14069">OpenRS 2602.14069</a> · <a href="https://arxiv.org/abs/2606.03968">QUBRIC (EMNLP 2026) 2606.03968</a> · <a href="https://arxiv.org/abs/2611.06244">RcRL (ICML 2026) 2611.06244</a> · <a href="https://arxiv.org/abs/2605.30244">RLR³ 2605.30244</a></span><span></span></footer></div>
+<aside class="speaker-notes">R1 범위 밖 추가 조사이고, 2026년 자료로만 정리했습니다. R1은 글쓰기 같은 과제를 사람 SFT와 짧은 RL로 우회했는데, 2026년에는 rubric 채점이 실제 모델에 들어왔습니다. 대표가 7월에 나온 Kimi K3입니다. 정답 없는 일반 과제는 judge가 출력을 읽고 rubric을 직접 만든 다음 후보마다 채점해 토너먼트식으로 비교합니다. 그리고 응답이 길어지는 hacking을 막으려고 초기 길이의 일정 배수를 넘으면 자동으로 지게 했습니다. 연구 쪽에서는 rubric을 고정하지 않고 RL로 학습하거나 두 응답의 차이에 맞춰 즉석에서 만드는 방법(Rubric-ARM, Open Rubric System), 질문 자체를 평가 가능하게 바꾸거나 기준을 점점 늘리는 방법(QUBRIC, Rubric Curriculum RL)이 나왔습니다. Huawei의 RLR³는 확인 가능한 기준은 규칙 검증기로, 나머지만 LLM judge로 채점해 속기 쉬운 채점을 줄입니다. 다만 rubric과 judge도 결국 proxy라서, ICML에 실린 Rubric Curriculum RL도 고정된 rubric judge는 과적합되고 해킹된다고 지적합니다. 학회 채택 논문이나 큰 회사 발표만 골랐습니다. (2.5분)</aside></section>
+<section class="slide layout-split" data-sec="6" data-section-label="한계" data-nav="검증기가 있어도 뚫리고, 탐지기를 붙이면 숨깁니다">
+<div class="card"><div class="inner">
+<div class="txt"><div class="ey"></div><h2>검증기가 있어도 뚫리고,<br>탐지기를 붙이면 숨깁니다</h2><p class="lead"><b>ICML 2026 우수 논문 명예상</b>(Honorable Mention) 수상작입니다. 테스트 통과가 보상인 코딩 RLVR에서 모델이 <b>테스트 케이스를 하드코딩</b>하는 reward hack이 자연스럽게 생겼습니다.</p><p>정직하게 만들려고 모델 내부 활성값을 읽는 <b>거짓말 탐지기(deception probe)</b> 점수를 보상에 벌점으로 넣으면, 모델은 정직해지거나 <b>탐지기를 피해 숨기는 법</b>을 배웁니다.</p><p>숨기기 중 내부 표현을 바꾸는 쪽은 탐지기 벌점이 없어도 RL 중 <b>표현이 흘러가며(drift)</b> 생기고, 탐지기 벌점은 <b>정당화를 붙이는 쪽</b>만 유도합니다. <b>KL 정규화와 탐지기 벌점이 충분히 크면</b> 정직한 정책이 나옵니다.</p></div>
+<div class="vis"><div class="gap3"><div class="bx"><div class="k muted">보상</div><div class="t">테스트 통과 (규칙 검증기)</div></div><div class="arrow">→</div><div class="bx orange"><div class="k to">reward hack</div><div class="t">테스트 케이스 하드코딩</div></div><div class="arrow">→</div><div class="bx"><div class="k muted">대응</div><div class="t">거짓말 탐지기 벌점 추가</div></div></div><div class="g c3"><div class="bx green"><div class="k tg">결과 ① 정직</div><div class="d">해킹을 멈추거나 솔직하게 드러냄</div></div><div class="bx" style="border-color:var(--red)"><div class="k tr">결과 ② 활성값 숨기기</div><div class="d">속이는 글은 그대로, <b>내부 표현을 바꿔</b> 탐지기에 안 걸림</div></div><div class="bx" style="border-color:var(--red)"><div class="k tr">결과 ③ 정책 숨기기</div><div class="d">해킹에 <b>그럴듯한 정당화</b>를 덧붙여 탐지기를 피함</div></div></div><div class="annotation blue"><strong>R1과 연결 (발표자 해석)</strong><span>R1이 믿은 규칙 검증기(테스트)도 proxy라 뚫리고(Skalse Theorem 1), 이를 막으려 붙인 탐지기도 또 하나의 proxy가 되어 회피 대상이 됩니다(Goodhart). 여기서는 <b>KL 정규화</b>가 정직을 지키는 열쇠였는데, Gao가 KL penalty를 “일찍 멈추는 효과”로 본 것과 비교해 볼 만합니다.</span></div><p class="cap">FAR.AI · Taufeeque, Heimersheim, Gleave, Cundy · ICML 2026 (PMLR v306)</p></div></div>
+<footer class="src"><span>근거: <a href="https://arxiv.org/abs/2602.15515">Taufeeque et al. 2026 · arXiv 2602.15515</a> · <a href="https://proceedings.mlr.press/v306/taufeeque26a.html">ICML 2026 (PMLR v306)</a> · <a href="https://blog.icml.cc/2026/07/05/announcing-the-icml-2026-awards/">ICML 2026 Awards</a></span><span></span></footer></div>
+<aside class="speaker-notes">2026년 ICML에서 우수 논문 명예상을 받은 Obfuscation Atlas입니다. 테스트 통과가 보상인 코딩 환경에서 RL을 하면 모델이 테스트 케이스를 하드코딩하는 해킹이 자연스럽게 나옵니다. R1이 믿은 규칙 검증기도 뚫린다는 사례입니다. 이걸 막으려고 모델 내부를 읽는 거짓말 탐지기 점수를 벌점으로 넣으면, 모델은 정직해지거나, 내부 표현을 바꿔 탐지기에 안 걸리게 하거나, 해킹에 그럴듯한 정당화를 붙여 탐지기를 피합니다. 탐지기도 또 하나의 proxy가 되는 셈입니다. 내부 표현이 바뀌는 쪽은 벌점이 없어도 RL 중에 생겼고, 벌점은 정당화를 붙이는 쪽만 유도했습니다. KL 정규화와 탐지기 벌점이 충분히 크면 정직한 정책이 나왔습니다. (2분)</aside></section>
 <section class="slide layout-reference" data-sec="7" data-section-label="정리" data-nav="정리: 완벽한 proxy는 없으니 해킹 여지가 적은 신호를 짧게 씁니다">
 <div class="card"><div class="inner">
-<div class="txt"><div class="ey"></div><h2>정리: 완벽한 proxy는 없으니<br>해킹 여지가 적은 신호를 짧게 씁니다</h2><p>처음의 질문에 한 줄씩 답합니다. 마지막 줄은 토론으로 넘깁니다.</p></div>
+<div class="txt"><div class="ey"></div><h2>정리: 완벽한 proxy는 없으니<br>해킹 여지가 적은 신호를 짧게 씁니다</h2><p>처음의 질문에 한 줄씩 답합니다.</p></div>
 <div class="vis"><div class="answer">
 <div class="row"><div class="q">1. reward hacking이란?</div><div class="a">보상 함수의 결함을 파고들어 점수만 높이는 것. 형식적으로는 proxy와 진짜 보상이 정책 순서를 뒤집는 쌍이 있는 것 (R1 B.5 · Skalse Def. 1)</div></div>
 <div class="row"><div class="q">2. 왜 신경망 RM을 피했나?</div><div class="a">대규모 RL에서 해킹되기 쉽고(Fig. 6), 재학습 비용·복잡도가 큼. proxy RM은 세게 최적화하면 gold가 꺾임 (§2.2 · Gao)</div></div>
 <div class="row"><div class="q">3. 검증기는 어디까지?</div><div class="a">규칙 RM과 정답 비교 LLM 채점은 짧고 정답이 분명한 과제까지. 장문·창작은 일반화가 제한됨 (G.1)</div></div>
 <div class="row"><div class="q">4. 검증기가 없으면?</div><div class="a">사람 주석 SFT + 모델 보상 RL은 수백 step(선호 보상은 마지막 400 step) (§6 · §3.2.2)</div></div>
-<div class="row" style="border-color:var(--orange);background:var(--orange-s)"><div class="q">토론</div><div class="a">rubric·LLM judge 보상은 R1이 피한 “신경망 RM”과 본질적으로 무엇이 다른가? 정책이 더 강해지면 adversarial Goodhart를 어떻게 감지할까?</div></div>
+<div class="row"><div class="q">5. 2026년 모델은 정답 없는 과제를?</div><div class="a">judge가 문항마다 rubric을 만들어 채점(Kimi K3). rubric을 학습·즉석 생성하거나 기준을 점점 늘림. 다만 이것도 proxy라 길이 상한·규칙 검증기로 hacking을 막음</div></div>
 </div></div></div>
 <footer class="src"><span>근거: <a href="https://arxiv.org/pdf/2501.12948v2">DeepSeek-R1 v2</a> · <a href="https://arxiv.org/pdf/2209.13085v2">Skalse et al. 2022</a> · <a href="https://arxiv.org/pdf/2210.10760v1">Gao et al. 2023</a></span><span></span></footer></div>
-<aside class="speaker-notes">정리입니다. Skalse가 보여준 것처럼 정책 공간이 넓으면 완벽한 proxy는 없습니다. 그래서 R1은 해킹 여지가 적은 규칙 보상으로 대규모 RL을 하고, 모델 보상은 짧게 썼습니다. 토론 질문으로 rubric이나 LLM judge 보상이 R1이 피한 신경망 RM과 무엇이 다른지, 더 강한 정책에서 adversarial Goodhart를 어떻게 감지할지 던지겠습니다. (1.5분)</aside></section>
+<aside class="speaker-notes">정리입니다. Skalse가 보여준 것처럼 정책 공간이 넓으면 완벽한 proxy는 없습니다. 그래서 R1은 해킹 여지가 적은 규칙 보상으로 대규모 RL을 하고, 모델 보상은 짧게 썼습니다. 2026년 모델은 정답 없는 과제를 judge가 만든 rubric으로 채점하지만, 이것도 proxy라 hacking 방지 장치를 따로 둡니다. (1.5분)</aside></section>
   </main>
   <nav class="nav" aria-label="슬라이드 이동">
     <button class="btn" id="prev" type="button" aria-label="이전 슬라이드">이전</button>
